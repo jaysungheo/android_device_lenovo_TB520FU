@@ -99,8 +99,16 @@ PRODUCT_VENDOR_PROPERTIES += \
     ro.carrier=wifi-only
 
 # Dalvik
-# TODO(J607F): 6 GB RAM model assumed (an 8 GB variant would not change this).
-$(call inherit-product, frameworks/native/build/tablet-10in-xhdpi-2048-dalvik-heap.mk)
+# Stock J607F vendor.build.prop values (same on the 6 GB and 8 GB models).
+# None of the frameworks/native/build/*-dalvik-heap.mk presets matches them:
+# the tablet presets start at 16m and stop growth at 192m.
+PRODUCT_VENDOR_PROPERTIES += \
+    dalvik.vm.heapstartsize=8m \
+    dalvik.vm.heapgrowthlimit=256m \
+    dalvik.vm.heapsize=512m \
+    dalvik.vm.heaptargetutilization=0.75 \
+    dalvik.vm.heapminfree=512k \
+    dalvik.vm.heapmaxfree=8m
 
 # DebugFS
 PRODUCT_SET_DEBUGFS_RESTRICTIONS := true

@@ -3,8 +3,11 @@
      SPDX-FileCopyrightText: The LineageOS Project
      SPDX-License-Identifier: Apache-2.0
 
-     DRAFT for TB-J607F (Wi-Fi 5, dual band). TODO(J607F): compare with the
-     stock WifiResCommon overlay.
+     TB-J607F (Wi-Fi 5, dual band, WCN3950/3990 class). Checked against the
+     stock overlays (product/overlay/WifiResCommon.apk; vendor
+     WifiResTarget.apk is empty). Kept from stock: everything that applies
+     to Wi-Fi 5 hardware. Left out: the 802.11ax / 6 GHz / HE flags and OWE
+     SoftAP, which the stock qssi common overlay sets for every chip.
 -->
 <resources>
     <bool name="config_wifi_background_scan_support">true</bool>
@@ -15,6 +18,10 @@
     <bool name="config_wifi_softap_sae_supported">true</bool>
     <bool name="config_wifiSaeH2eSupported">true</bool>
     <string name="config_wifiP2pDeviceNamePrefix" translatable="false">Lenovo-</string>
+
+    <!-- Stock WifiResCommon -->
+    <bool name="config_wifi5ghzSupport">true</bool>
+    <integer name="config_wifiHardwareSoftapMaxClientCount">32</integer>
 
     <!-- Wi-Fi only, no telephony country, and 802.11d is off in
          WCNSS_qcom_cfg.ini (as stock): take the country the access points
