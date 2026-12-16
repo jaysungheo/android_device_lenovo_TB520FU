@@ -3,5 +3,10 @@ genfscon sysfs /devices/platform/soc/ae00000.qcom,mdss_mdp/idle_encoder_mask    
 genfscon sysfs /devices/platform/soc/ae00000.qcom,mdss_mdp/idle_state                u:object_r:vendor_sysfs_graphics:s0
 genfscon sysfs /devices/platform/soc/ae00000.qcom,mdss_mdp/idle_timeout_ms           u:object_r:vendor_sysfs_graphics:s0
 
-# TODO(J607F): USB Type-C (PMIC pdphy path) and the wakeup sources of the
-# touch / sensor i2c devices, from a booted device.
+# USB Type-C and wakeup sources: checked against the stock J607F vendor
+# policy (genfscon in vendor_sepolicy.cil) and the board's device tree
+# (pm6350@0, pm7250b@2 with usb-pdphy@1700, pm6150l@4, pmk8350@6,
+# a600000.ssusb). device/qcom/sepolicy_vndr legacy-um lito already labels
+# the pdphy (usbpd0), the smb5 / qg / smb1390 power supplies and every PMIC,
+# RTC and ssusb wakeup node; stock labels no touch or sensor wakeup sources
+# (the sensors sit behind the SSC). Nothing to add.
