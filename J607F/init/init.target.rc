@@ -181,8 +181,9 @@ on property:sys.shutdown.requested=*
     stop vendor.per_proxy
 
 on property:vendor.setup.power=1
-    # IRQ Tuning (IRQ numbers from gauguin; TODO(J607F): check
-    # /proc/interrupts on stock for msm_drm and kgsl_3d0_irq)
+    # IRQ Tuning (IRQ numbers from gauguin, also SM7225 / 4.19; stock
+    # J607F sets no fixed IRQ affinity and leaves it to msm_irqbalance.
+    # TODO(J607F): check /proc/interrupts for msm_drm and kgsl_3d0_irq)
     # IRQ 212: msm_drm
     # IRQ 58: kgsl_3d0_irq
     write /proc/irq/212/smp_affinity_list 2

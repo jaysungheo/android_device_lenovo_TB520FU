@@ -32,8 +32,8 @@ checked out at `device/lenovo/J607F` (see `tools/local_manifest.xml` and
 `.find-ignore` keeps the build system from scanning it while it lives under
 `device/lenovo/TB520FU`; delete that file when it moves to its own repository.
 
-This repository follows the upstream lapis tree (TB520FU, now codename
-`lapis`). Syncing with upstream replaces its history, which dropped this
+This repository follows the upstream TB520FU tree (codename `lapis` from
+October to December 2026, renamed back to `TB520FU` upstream on 2026-12-01). Syncing with upstream replaces its history, which dropped this
 directory twice: on 2026-10-07..10 (`seventeen`) and again by 2026-10-31,
 when the fork was reset to the upstream history on a single `token-trash`
 branch. Both times it was restored from the last merged J607F branch
@@ -78,6 +78,9 @@ vendor image is two years newer (security patch 2023-01-05).
 | Density, rotation | 240; portrait panel, no recovery rotation | `BoardConfig.mk`, `vendor.prop` |
 | Vendor security patch | 2023-01-05 (matches the J607Z blobs) | `BoardConfig.mk` |
 | Vendor / odm props | stock J607Z build.prop, radio props dropped | `vendor.prop`, `odm.prop` |
+| Product / system_ext props | stock audio props; nothing else in stock applies | `product.prop`, `system_ext.prop` |
+| Dalvik heap | stock values (8m start, 256m growth limit, 512m max) | `device.mk` |
+| Wi-Fi overlay | stock WifiResCommon values that apply to Wi-Fi 5 | `overlay/WifiResJ607F` |
 | Blob list | gauguin platform entries trimmed to stock, plus Lenovo audio, camera, Dolby, sensors, thermal, touch firmware and their NEEDED libs | `proprietary-files.txt` |
 | GNSS, vibrator | both present | `device.mk` |
 | Sensors | accel, gyro, light, proximity, step counter/detector; no compass | `device.mk` |
@@ -102,7 +105,7 @@ The stock dumps, configs and comparison notes live in the project files
 | Rear camera EEPROM libs | `proprietary-files.txt` (Camera) | the J607Z camera set has no `com.qti.eeprom.lenovo_ov13b10_*` or `com.qti.node.lenovo` (J607F 2021 firmware does); add them from the J607F dump only if the rear camera fails to read calibration |
 | IRQ numbers for msm_drm / kgsl | `init/init.target.rc` | `/proc/interrupts` on a running device |
 | Auto-brightness curve | `overlay/FrameworksResJ607F` | stock curve and nits mapping are in; the lapis tree had to raise its stock curve, so check it on the device |
-| Device nodes and sysfs labels (touch, pen, keyboard dock, amp, Type-C) | `sepolicy/vendor` | add with the HAL or app that uses them; stock labels: `/sys/devices/virtual/touch/tp_dev/gesture_on` (`sysfs_tp`, double tap), keyboard dock `.../i2c-2/2-0061/0018:17EF:610B.0002/version` (`vendor_lenovo_kb`), pm6150l `leds@d300` (`vendor_lenovo_leds`), `/sys/hwinfo` |
+| Device nodes and sysfs labels (touch, pen, keyboard dock, amp) | `sepolicy/vendor` | Type-C and wakeup sources are covered by the lito common policy (checked against stock, see `genfs_contexts`); add the rest with the HAL or app that uses them; stock labels: `/sys/devices/virtual/touch/tp_dev/gesture_on` (`sysfs_tp`, double tap), keyboard dock `.../i2c-2/2-0061/0018:17EF:610B.0002/version` (`vendor_lenovo_kb`), pm6150l `leds@d300` (`vendor_lenovo_leds`), `/sys/hwinfo` |
 | Keyboard dock keylayout | `configs/` | the dock is HID 17EF:610B; stock J607F has no keylayout for it (Generic.kl); lapis ships a `Vendor_17ef_Product_610b.kl` worth trying if keys are wrong |
 | Lights HAL | `device.mk` | none (no LED, backlight through the composer); add `android.hardware.light-service.lineage` as gauguin does if the brightness slider does nothing |
 | Which IMU fits (BMI26x or ICM4x6xx) | none, both configs ship | runtime |
@@ -126,6 +129,18 @@ images of the PixelOS lapis build 20261013-0618). Result (2026-10-14):
   (64-bit) calls `configureRpcThreadpool(4, true)` inside the camera
   provider, which aborts since Android 12; the call is patched out as on
   gauguin. The 32-bit copy is left as is (the camera provider is 64-bit).
+
+## Partial build checks
+
+The cloud environment used for this tree can't reach android.googlesource.com,
+so `m nothing` itself has not run. Last partial run (2026-12-16, PixelOS
+`seventeen` manifest at f656916):
+
+- Product config (`custom_J607F` through ckati, as `breakfast` runs it):
+  parses; lito / sm8250 / 4.19. All 473 `PRODUCT_COPY_FILES` sources exist.
+- SELinux: plat + system_ext + product + vendor policy compiles with
+  upstream checkpolicy, neverallows included; every type used in the
+  J607F and lito `*_contexts` files is defined.
 
 ## Known risks
 

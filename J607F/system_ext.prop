@@ -1,1 +1,4 @@
-# DRAFT: TODO(J607F) stock system_ext build.prop properties
+# Stock system_ext build.prop (ZUI 12.6.142) only carries qssi build ids and
+# persist.vendor.dpm.feature (data port mapper, cellular only), so nothing
+# is kept here. If stock Lenovo apps get ported (PenService and friends,
+# like TB520FU), add ro.config.lgsi.device.type=pad as TB520FU does.
